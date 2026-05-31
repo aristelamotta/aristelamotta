@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base Jurídica · Claude AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── Sidebar ── -->
+  <aside id="sidebar">
+    <div class="logo">
+      <h2>⚖️ Base Jurídica</h2>
+      <p>Integrado com Claude AI</p>
+    </div>
+    <nav>
+      <a data-page="knowledge" class="active"><span class="icon">📂</span> Base de Conhecimento</a>
+      <a data-page="chat"><span class="icon">🤖</span> Assistente Claude</a>
+      <a data-page="skills"><span class="icon">⚡</span> Skills Jurídicos</a>
+      <a data-page="settings"><span class="icon">⚙️</span> Configurações</a>
+    </nav>
+    <div class="sidebar-footer">Aristela Motta · FIA ADV</div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main id="main">
+
+    <!-- ── Página: Base de Conhecimento ── -->
+    <section id="page-knowledge" class="page active">
+      <div class="page-header">
+        <div>
+          <h1>Base de Conhecimento</h1>
+          <p>Legislação, jurisprudência, modelos e notas jurídicas</p>
+        </div>
+        <button class="btn btn-primary" onclick="openNewKnowledge()">+ Nova Entrada</button>
+      </div>
+      <div class="page-body">
+        <div class="toolbar">
+          <input id="kn-search" type="text" placeholder="Buscar na base…">
+          <select id="kn-category-filter">
+            <option value="">Todas as categorias</option>
+            <option value="legislation">Legislação</option>
+            <option value="jurisprudence">Jurisprudência</option>
+            <option value="template">Modelo/Template</option>
+            <option value="contract">Contrato</option>
+            <option value="note">Nota de Caso</option>
+            <option value="doctrine">Doutrina</option>
+          </select>
+        </div>
+        <div id="knowledge-list"></div>
+      </div>
+    </section>
+
+    <!-- ── Página: Chat ── -->
+    <section id="page-chat" class="page">
+      <div class="page-header">
+        <div>
+          <h1>Assistente Jurídico</h1>
+          <p>Powered by Claude · Acessa sua base de conhecimento automaticamente</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="clearChat()">Limpar chat</button>
+      </div>
+      <div class="chat-toolbar">
+        <label for="chat-skill-select">Skill ativa:</label>
+        <select id="chat-skill-select"></select>
+        <span id="chat-context-badge" class="chat-context-badge">0 entradas na base</span>
+      </div>
+      <div id="chat-messages"></div>
+      <div id="chat-input-area">
+        <textarea id="chat-input" placeholder="Digite sua pergunta jurídica… (Enter para enviar, Shift+Enter para nova linha)" rows="2"></textarea>
+        <button class="btn btn-primary" onclick="sendMessage()">Enviar</button>
+      </div>
+    </section>
+
+    <!-- ── Página: Skills ── -->
+    <section id="page-skills" class="page">
+      <div class="page-header">
+        <div>
+          <h1>Skills Jurídicos</h1>
+          <p>Instruções reutilizáveis que definem o comportamento do Claude</p>
+        </div>
+        <button class="btn btn-primary" onclick="openNewSkill()">+ Nova Skill</button>
+      </div>
+      <div class="page-body">
+        <div class="info-box" style="margin-bottom:1.25rem">
+          <strong>O que são Skills?</strong> São instruções de sistema (system prompts) que orientam o Claude a se comportar como um especialista em uma área específica. Ative uma skill antes de iniciar o chat para obter respostas mais precisas e estruturadas. Corresponde ao módulo <em>3.4.3.1 – Claude Skills</em> do curso.
+        </div>
+        <div id="skills-grid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- ── Página: Configurações ── -->
+    <section id="page-settings" class="page">
+      <div class="page-header">
+        <div>
+          <h1>Configurações</h1>
+          <p>API Key e preferências do sistema</p>
+        </div>
+      </div>
+      <div class="page-body">
+
+        <div class="settings-section">
+          <h2>Visão Geral</h2>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-num" id="stat-knowledge">0</div>
+              <div class="stat-label">Entradas na Base</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="stat-skills">0</div>
+              <div class="stat-label">Skills Criadas</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="stat-api">✗</div>
+              <div class="stat-label">API Configurada</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2>API Key do Claude (Anthropic)</h2>
+          <div class="info-box" style="margin-bottom:1rem">
+            Para usar o Assistente Claude, você precisa de uma API Key da Anthropic.
+            Acesse <strong>console.anthropic.com</strong> → <em>API Keys</em> → <em>Create Key</em>.
+            Sua chave começa com <code>sk-ant-</code> e é armazenada <strong>somente no seu navegador</strong> (localStorage).
+          </div>
+          <div class="form-group">
+            <label for="cfg-api-key">API Key</label>
+            <div class="api-key-input-wrap">
+              <input type="password" id="cfg-api-key" placeholder="sk-ant-api03-…">
+              <button class="btn btn-ghost" onclick="toggleApiKeyVisibility()">👁️</button>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="saveSettings()">Salvar</button>
+        </div>
+
+        <div class="settings-section">
+          <h2>Sobre o Projeto</h2>
+          <div class="info-box">
+            <strong>Base Jurídica + Claude AI</strong> — Implementação prática dos módulos:<br>
+            • <em>3.4.3.1</em> — Claude Skills (system prompts reutilizáveis)<br>
+            • <em>3.4.3.2</em> — Claude Cowork (projetos e contexto persistente)<br>
+            • <em>3.4.3.2.3</em> — Base de Conhecimento Jurídico integrada ao Claude<br>
+            • <em>3.5.3.1</em> — Claude Workbench (configuração avançada de prompts)<br><br>
+            Todos os dados ficam salvos no seu navegador (localStorage). Nenhuma informação é enviada a terceiros, exceto as consultas ao Claude via sua própria API Key.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Modal: Nova/Editar Entrada da Base ── -->
+  <div id="modal-knowledge" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-knowledge')">
+    <div class="modal">
+      <h3 id="modal-knowledge-title">Nova Entrada</h3>
+      <div class="form-group">
+        <label for="kn-title">Título</label>
+        <input type="text" id="kn-title" placeholder="Ex: Art. 927 do Código Civil — Responsabilidade">
+      </div>
+      <div class="form-group">
+        <label for="kn-category">Categoria</label>
+        <select id="kn-category">
+          <option value="note">Nota de Caso</option>
+          <option value="legislation">Legislação</option>
+          <option value="jurisprudence">Jurisprudência</option>
+          <option value="template">Modelo/Template</option>
+          <option value="contract">Contrato</option>
+          <option value="doctrine">Doutrina</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="kn-content">Conteúdo</label>
+        <textarea id="kn-content" rows="8" placeholder="Cole aqui o texto da lei, ementa, trecho doutrinário, modelo de cláusula…"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeModal('modal-knowledge')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveKnowledge()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Modal: Nova/Editar Skill ── -->
+  <div id="modal-skill" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-skill')">
+    <div class="modal">
+      <h3 id="modal-skill-title">Nova Skill</h3>
+      <div class="form-group">
+        <label for="sk-icon">Ícone (emoji)</label>
+        <input type="text" id="sk-icon" placeholder="⚙️" maxlength="4" style="max-width:80px">
+      </div>
+      <div class="form-group">
+        <label for="sk-name">Nome da Skill</label>
+        <input type="text" id="sk-name" placeholder="Ex: Análise de Rescisão Contratual">
+      </div>
+      <div class="form-group">
+        <label for="sk-desc">Descrição curta</label>
+        <input type="text" id="sk-desc" placeholder="O que esta skill faz?">
+      </div>
+      <div class="form-group">
+        <label for="sk-prompt">Prompt / Instrução de Sistema</label>
+        <textarea id="sk-prompt" rows="7" placeholder="Você é um assistente jurídico especializado em… Ao receber uma pergunta, você deve…"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeModal('modal-skill')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveSkill()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
