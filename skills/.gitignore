@@ -1,0 +1,9 @@
+# Artefatos Python
+__pycache__/
+*.pyc
+
+# Dados de trabalho (nunca versionar autos/dados de clientes)
+processos/
+autos/
+textos/
+indice/

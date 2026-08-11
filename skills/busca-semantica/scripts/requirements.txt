@@ -1,0 +1,9 @@
+# Sempre necessário:
+numpy>=1.24
+
+# Para indexar PDFs diretamente (opcional se você já usa .txt):
+pypdf>=4.0
+
+# Modo semântico (embeddings jurídicos). Sem isto, roda em modo lexical (BM25).
+# Requer a variável de ambiente VOYAGE_API_KEY.
+voyageai>=0.2
